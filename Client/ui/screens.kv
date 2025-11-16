@@ -1,0 +1,226 @@
+ScreenManager:
+    LoginScreen:
+    SignupScreen:
+    MainScreen:
+    HomeScreen:
+    CameraDiscoveryScreen:
+    LiveStreamScreen:
+
+
+<LoginScreen>:
+    name: "login"
+    BoxLayout:
+        orientation: "vertical"
+        spacing:20
+        padding:50
+        Label:
+            text: "welcome back"
+            font_size: 32
+        TextInput:
+            id: username
+            hint_text: "username"
+            multiline: False
+        TextInput:
+            id: password
+            hint_text: "password"
+            multiline: False
+        Button:
+            text: "login"
+            size_hint_y: 0.2
+            on_press:
+                app.login(username.text , password.text) 
+        Button:
+            text: "create account"
+            size_hint_y: 0.2
+            on_press:
+                app.root.current = "signup"
+
+<SignupScreen>:
+    name: "signup"
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 20
+        padding: 50
+        Label:
+            text: "Create Account"
+            font_size: 32
+        TextInput:
+            id: new_username
+            hint_text:"username"
+            multiline: False 
+        TextInput:
+            id: new_password
+            hint_text: "password"
+            password: True
+            multiline: False
+        TextInput:
+            id: new_email
+            hint_text: "email"
+            multiline: False    
+        TextInput:
+            id: new_phone
+            hint_text:"phone number"
+            multiline: False
+        Button:
+            text: "signup"
+            size_hint_y: 0.2
+            on_press: 
+                app.signup(new_username.text, new_password.text, new_email.text, new_phone.text)
+        Button:
+            text: "back to login"
+            size_hint_y: 0.2
+            on_press: app.root.current = "login"
+<MainScreen>:
+    name:"main"
+    BoxLayout:
+        orientation: "vertical"
+        ScreenManager:
+            id: main_screens
+            HomeScreen:
+            RecordsScreen:
+            AlarmsScreen:
+            SettingsScreen:
+
+        BottomNavigation:
+
+
+
+<HomeScreen>:
+    name: "home"
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            text: "camera list"
+            font_size:"24"
+        ScrollView:
+            size_hint_y: 1
+            bar_width: 8
+            do_scroll_y: True
+            BoxLayout:
+                id: camera_list
+                orientation:"vertical"
+                size_hint_y:None 
+                height: self.minimum_height
+        
+        Button:
+            text:"load cameras"
+            size_hint_y: None
+            height:"50"
+            on_press: app.on_enter_home()
+            on_press: app.root.current = "home"
+        Button:
+            text: "add new camera"
+            size_hint_y: None 
+            height: "50dp"
+            on_press: app.root.current = "camera_discovery"
+        Button:
+            text:"Back to Main"
+            size_hint_y: None
+            height:"50"
+            on_press: app.root.current = "main"
+        
+<CameraDiscoveryScreen>:
+    name: "camera_discovery"
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 10
+        padding: 20
+        TextInput:
+            id: cam_name
+            hint_text: "Camera Name"
+            multiline: False
+
+        TextInput:
+            id: cam_url
+            hint_text: "Camera URL (RTSP/HTTP)"
+
+        Button:
+            text:"Test Name"
+            on_press: app.test_camera(cam_name.text, cam_url.text)
+        Button:
+            text: "Save Camera"
+            on_press: app.save_camera(cam_name.text, cam_url.text)
+        Button:
+            text: "Back to Home"
+            on_press: app.root.current = "main"
+
+<LiveStreamScreen>:
+    name: "live_stream"
+    BoxLayout:
+        orientation:"vertical"
+        padding:10
+        spacing:10
+        Label:
+            id: cam_label
+            text:"Live Stream"
+            size_hint_y: None
+            height:"40dp"
+        Image:
+            id: video_feed
+            allow_stretch: True
+            keep_ratio: True   
+        Label:
+            id: status_label
+            text:"Status: Idle"
+            size_hint_y:None
+            height:30
+        Button:
+            text: "Back to home"
+            size_hint_y: None
+            height:"40dp"
+            on_press:
+                app.stop_live_stream()
+                app.root.current = "home"
+
+
+<RecordsScreen>:
+    name:"records"
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            text: "hello records"
+        
+<AlarmsScreen>:
+    name: "alarms"
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            text:"hello alarms"
+        
+       
+<SettingsScreen>:
+    name: "settings"
+    BoxLayout:
+        padding:10
+        spacing:10 
+        orientation: "vertical"
+        Label:
+            text:"hello settings"
+        Button:
+            text: "logout"
+            size_hint_y: None
+            height:"40dp"
+            on_press:
+                app.logout() 
+        Button:
+            text: "Delete Account"
+            size_hint_y: None
+            height:"40dp"
+            on_press:
+                app.delete_account()
+        
+<BottomNavigation@BoxLayout>:
+    size_hint_y : 0.1
+    orientation: "horizontal"
+    Button:
+        text: "Home"
+        on_press: app.switch_screen("home")
+    Button:
+        text: "Records"
+        on_press: app.switch_screen("records")
+    Button:
+        text: "Alarms"
+        on_press: app.switch_screen("alarms")
+    Button:
+        text: "Settings"
+        on_press: app.switch_screen("settings")
